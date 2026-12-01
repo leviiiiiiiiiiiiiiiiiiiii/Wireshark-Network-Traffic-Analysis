@@ -89,6 +89,4 @@ To open an existing capture: `wireshark captures/icmp.pcapng`
 
 All captures were taken on my own network for learning purposes. Do not capture traffic on networks you do not own or have explicit permission to monitor.
 
-## 📜 License
 
-Released under the [MIT License](LICENSE).
