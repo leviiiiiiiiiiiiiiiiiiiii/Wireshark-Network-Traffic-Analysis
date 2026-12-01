@@ -1,0 +1,46 @@
+# ==========================================================
+# Wireshark Display Filters Used in This Project
+# ==========================================================
+
+# ---------- ICMP ----------
+icmp                                  # All ICMP traffic
+icmp.type == 8                        # Echo (ping) requests
+icmp.type == 0                        # Echo (ping) replies
+icmp && ip.addr == 8.8.8.8            # Ping traffic to/from Google DNS
+
+# ---------- ARP ----------
+arp                                   # All ARP traffic
+arp.opcode == 1                       # ARP requests  (Who has...?)
+arp.opcode == 2                       # ARP replies   (... is at ...)
+arp.duplicate-address-detected        # Possible IP conflict / spoofing
+
+# ---------- DNS ----------
+dns                                   # All DNS traffic
+dns.flags.response == 0               # Queries only
+dns.flags.response == 1               # Responses only
+dns.qry.name contains "brave"         # Queries for a given domain
+dns.qry.type == 1                     # A records (IPv4)
+dns.qry.type == 28                    # AAAA records (IPv6)
+dns.qry.type == 65                    # HTTPS records
+
+# ---------- TCP ----------
+tcp                                   # All TCP traffic
+tcp.flags.syn == 1                    # SYN and SYN-ACK packets
+tcp.flags.syn == 1 && tcp.flags.ack == 0   # SYN only (connection attempts)
+tcp.flags.syn == 1 && tcp.flags.ack == 1   # SYN-ACK only (server replies)
+tcp.flags.fin == 1                    # Connection teardown
+tcp.flags.reset == 1                  # Reset packets
+tcp.analysis.retransmission           # Retransmissions
+tcp.port == 443                       # HTTPS traffic
+
+# ---------- HTTP ----------
+http                                  # All HTTP traffic
+http.request                          # HTTP requests only
+http.request.method == "GET"          # GET requests
+http.response.code == 200             # Successful responses
+
+# ---------- General / Security ----------
+ip.addr == 192.168.34.183             # Everything to/from the capture host
+ipv6                                  # IPv6 traffic only
+icmpv6                                # ICMPv6 (e.g. Destination Unreachable)
+frame.len > 1000                      # Large frames
